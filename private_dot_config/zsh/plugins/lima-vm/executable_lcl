@@ -1,8 +1,17 @@
 #autoload
 
 function lcl {
-  # TODO: if miller not installed, do something…
-  limactl list -f json | mlr --ijson --implicit-csv-header --opprint flatten \
+  if (( ! $+commands[mlr] )); then
+    limactl list
+    return
+  fi
+
+  # Newer mlr caret-escapes ESC on a TTY; older mlr rejects this flag, so probe for it
+  local -a esc
+  mlr --pass-terminal-escapes -n cat 2>/dev/null && esc=(--pass-terminal-escapes)
+
+  limactl list -f json | mlr $esc \
+    --ijson --implicit-csv-header --opprint flatten \
     then rename config.memory,memory \
     then cut -f name,cpus,status,memory,vmType \
     then put '$status == "Running" { $status = "\033[7mRunning\033[0m" }' \
