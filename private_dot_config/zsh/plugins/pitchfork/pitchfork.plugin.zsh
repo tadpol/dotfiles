@@ -1,5 +1,10 @@
 # Load pitchfork hooks
-eval "$(pitchfork activate zsh)"
+#eval "$(pitchfork activate zsh)"
+__pitchfork() {
+    ${HOME}/.local/share/mise/installs/pitchfork/latest/.mise-bins/pitchfork cd --shell-pid $$
+}
+chpwd_functions+=(__pitchfork)
+__pitchfork
 
 # If the completion file doesn't exist yet, we need to autoload it and
 # bind it to `pitchfork`. Otherwise, compinit will have already done that.
