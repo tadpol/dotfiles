@@ -1,0 +1,21 @@
+#!/bin/sh
+agent_branch=${1?"Usage: $0 <agent_branch>"}
+commits=$(git log --cherry-pick --right-only --no-merges --reverse --format=%H "HEAD...$agent_branch") || exit 1
+[ -n "$commits" ] || exit 0
+
+name=$(git config user.name) && email=$(git config user.email) && [ -n "$name" ] && [ -n "$email" ] || {
+  echo "Set git user.name and user.email before cherry-picking." >&2
+  exit 1
+}
+author="$name <$email>"
+
+for commit in $commits; do
+  git cherry-pick --edit "$commit" || {
+    echo "Cherry-pick failed. If you continue it, amend the commit's author before rerunning." >&2
+    exit 1
+  }
+  git commit --amend --author="$author" --no-edit || {
+    echo "Author amendment failed. Amend the cherry-picked commit before rerunning." >&2
+    exit 1
+  }
+done
