@@ -6,25 +6,16 @@ providers:
     models:
       - id: gemma4:e4b-mlx
         name: gemma4:e4b-mlx
-      - id: qwen3.8:27b-mlx
-        name: qwen3.8:27b-mlx
+      - id: qwen4:35b-a3b-nvfp4
+        name: qwen4:35b-a3b-nvfp4
     discovery:
       type: ollama
   glassdev:
-    baseUrl: "http://ai-tooling.vm.glass-dev.internal:11434/v1"
-    # Requires setting PI_PROXY_GLASSDEV=http://host.lima.internal:8888
+    baseUrl: "http://localhost:9931/"
+    # Requires tailcat forward … 9931
     api: openai-completions
     auth: none
     compat:
       streamIdleTimeoutMs: 120000     # 2 min
-    models:
-      - id: "qwen3.6:35b-a3b-q4_K_M"
-        name: "qwen3.6-35b"
-        contextWindow: 256000
-      - id: qwen3-coder-128k:latest
-        contextWindow: 128000
-      - id: qwen3-coder-next-64k:latest
-        contextWindow: 64000
     discovery:
-      type: ollama
-
+      type: llama.cpp

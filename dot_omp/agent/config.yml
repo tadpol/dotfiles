@@ -1,17 +1,29 @@
 setupVersion: 2
 modelRoles:
-  default: ollama/qwen3.8:27b-mlx
-  smol: ollama/qwen3:8b
+  default: ollama/qwen4:35b-a3b-nvfp4:medium
+  smol: ollama/qwen3.5:4b-mlx:low
   tiny: ollama/gemma4:e4b-mlx
-  slow: ollama/qwen3.8:27b-mlx
 
 tools:
   approvalMode: write
   approval:
     computer: deny
     browser: deny
-    eval: deny
+
+theme:
+  light: light-solarized
 
 composer:
   shape: pi
 
+startup:
+  checkUpdate: false
+
+update:
+  auto: false
+
+marketplace:
+  autoUpdate: off
+
+secrets:
+  enabled: true
