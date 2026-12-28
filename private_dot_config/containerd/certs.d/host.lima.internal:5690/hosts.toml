@@ -1,0 +1,5 @@
+# The local OCI registry (zot) speaks plain HTTP; this lets nerdctl push and pull without
+server = "http://host.lima.internal:5690"
+
+[host."http://host.lima.internal:5690"]
+capabilities = ["pull", "resolve", "push"]

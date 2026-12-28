@@ -4,3 +4,6 @@ install.sh
 {{- if not (has "omp" .agents) }}
 .omp
 {{- end }}
+{{- if not .agentVm }}
+.config/containerd
+{{- end }}
