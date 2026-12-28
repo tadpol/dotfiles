@@ -10,12 +10,15 @@ function lcl {
   local -a esc
   mlr --pass-terminal-escapes -n cat 2>/dev/null && esc=(--pass-terminal-escapes)
 
+  local actual_sizes=$(du -Lh ${HOME}/.lima/*/disk | mlr --itsv --hi --ojson put '$2=sub($2,".*/([^/]+)/disk","\1")' then rename 1,size,2,name)
+
   limactl list -f json | mlr $esc \
     --ijson --implicit-csv-header --opprint flatten \
     then rename config.memory,memory \
     then cut -f name,cpus,status,memory,vmType \
     then put '$status == "Running" { $status = "\033[7mRunning\033[0m" }' \
-    then reorder -f name,cpus,memory,vmType
+    then join -f <(print -r -- "$actual_sizes") -j name \
+    then reorder -f name,cpus,memory,size,vmType,status
 }
 
 lcl
